@@ -41,7 +41,7 @@ final class OverlayController {
             if differs(window.frame, expected) {
                 rebuild()
             } else if !isVisible {
-                window.orderFrontRegardless()
+                show(window)
                 isVisible = true
             }
         } else {
@@ -80,7 +80,9 @@ final class OverlayController {
         window.backgroundColor = .clear
         window.hasShadow = false
         window.alphaValue = 1
-        window.level = NSWindow.Level(rawValue: 23)   // just below the menu bar window (24)
+        // One layer below the system menu bar window, so the strip is painted
+        // underneath the menu text and the status icons and both stay readable.
+        window.level = NSWindow.Level(rawValue: 23)
         window.ignoresMouseEvents = true
         window.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
         window.isReleasedWhenClosed = false
@@ -90,10 +92,20 @@ final class OverlayController {
         view.cornerRadius = Preferences.cornerRadius
         window.contentView = view
 
-        window.orderFrontRegardless()
+        show(window)
 
         self.window = window
         isVisible = true
+    }
+
+    /// Orders the bar into the menu bar strip.
+    ///
+    /// `orderFront` is deliberate. `orderFrontRegardless` lifts the window to
+    /// the front of its layer, which puts it in front of the system menu bar
+    /// window and hides the menu text behind the black strip. Ordered normally,
+    /// the bar stays behind the system window and the text keeps drawing on top.
+    private func show(_ window: BarWindow) {
+        window.orderFront(nil)
     }
 
     private func remove() {

@@ -35,6 +35,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         toggleItem.state = Preferences.isEnabled ? .on : .off
         menu.addItem(toggleItem)
 
+        // The corner radius belongs to the full-width strip.
         let radiusItem = NSMenuItem(title: text.cornerRadius, action: nil, keyEquivalent: "")
         let radiusMenu = NSMenu()
         for preset in Preferences.cornerRadiusPresets {
@@ -68,7 +69,6 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(dockItem)
 
         menu.addItem(languageMenuItem(text: text))
-
         menu.addItem(.separator())
 
         let about = NSMenuItem(title: text.about, action: #selector(showAbout), keyEquivalent: "")

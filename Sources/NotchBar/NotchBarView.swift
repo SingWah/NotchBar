@@ -1,7 +1,15 @@
 import AppKit
 
-/// Draws the top bar: a full-width strip whose two lower corners flare outward
-/// to cover the rounded corner of the window sitting underneath it.
+/// Draws the black shape that hides the cutout.
+///
+/// The whole menu bar strip is painted, a full-width bar whose two lower
+/// corners flare outward to cover the rounded corner of the window sitting
+/// underneath it.
+///
+/// The bar sits one layer below the system menu bar window, so the menu text
+/// and the status icons are drawn by the system on top of the black and stay
+/// readable. Whether the view paints through a layer or through plain Core
+/// Graphics makes no difference there; both reach the menu bar strip.
 final class NotchBarView: NSView {
     /// The window is wider than the screen so the outermost pixel column of the
     /// screen is fully painted. The path itself stays inside the screen.
